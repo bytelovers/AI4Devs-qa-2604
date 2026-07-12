@@ -34,14 +34,14 @@ All 16 implementation tasks completed and checked `[x]` in `tasks.md`:
 
 - **Verdict**: PASS
 - **CRITICAL issues**: None
-- **Cypress E2E tests**: 3/3 scenarios passed
+- **Cypress E2E tests**: 6/6 tests passed (covering 6 spec scenarios)
 - **Evidence hash**: `sha256:f260e134200ce37f3ce26ce50d92c64db6b92627664819752e7acbad757fb566`
 
 ## Specs Synced to Main
 
 | Domain | Action | Details |
 |--------|--------|---------|
-| `cypress-e2e-testing` | Created (new domain) | 1 requirement, 3 scenarios |
+| `cypress-e2e-testing` | Created (new domain) | 1 requirement, 6 scenarios |
 | `candidate-stage-management` | Created (new domain) | 1 requirement, 1 scenario |
 
 ## Archive Contents
