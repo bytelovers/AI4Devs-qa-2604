@@ -32,7 +32,7 @@ Cypress was successfully installed, verified, and E2E tests were executed. All 6
 |---------------|------------------|--------------------|------------------------|--------|
 | Cypress Verify | `pnpx cypress verify` | Exit 0 | N/A | PASS |
 | Cypress E2E | `pnpx cypress run` | Exit 0 | `sha256: 45eb8a183577d242c75a409f583e746a5c181512fd5e35d79cc7c11f7c001cf4` | PASS |
-| Jest Unit Tests | `pnpm test` | Exit 1 | N/A - No tests in project | PASS (N/A) |
+| Jest Unit Tests | `pnpm test` | Exit 1 | N/A - No tests in project | N/A |
 
 ### Spec Compliance Matrix
 | Req / Scenario | Description | Covering Test Case | Status | Notes |
