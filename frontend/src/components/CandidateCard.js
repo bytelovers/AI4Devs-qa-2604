@@ -2,8 +2,8 @@ import React from 'react';
 import { Card } from 'react-bootstrap';
 import { Draggable } from 'react-beautiful-dnd';
 
-const CandidateCard = ({ candidate, index, onClick }) => (
-    <Draggable key={candidate.id} draggableId={candidate.id} index={index}>
+const CandidateCard = ({ candidate, index, onClick, isDragDisabled }) => (
+    <Draggable key={candidate.id} draggableId={candidate.id} index={index} isDragDisabled={isDragDisabled}>
         {(provided) => (
             <Card
                 className="mb-2"

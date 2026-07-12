@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { Container, Row, Offcanvas, Button } from 'react-bootstrap';
 import { DragDropContext } from 'react-beautiful-dnd';
@@ -11,6 +11,8 @@ const PositionsDetails = () => {
     const [stages, setStages] = useState([]);
     const [positionName, setPositionName] = useState('');
     const [selectedCandidate, setSelectedCandidate] = useState(null);
+    const [isUpdating, setIsUpdating] = useState(false);
+    const previousStagesRef = useRef([]);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -81,17 +83,19 @@ const PositionsDetails = () => {
     const onDragEnd = async (result) => {
         const { source, destination } = result;
 
-        if (!destination) {
+        if (!destination || isUpdating) {
             return;
         }
 
-        // Preserve previous state deep copy
-        const previousStages = stages.map(stage => ({
+        setIsUpdating(true);
+
+        // Preserve previous state deep copy in ref (safe across renders)
+        previousStagesRef.current = stages.map(stage => ({
             ...stage,
             candidates: stage.candidates.map(cand => ({ ...cand }))
         }));
 
-        // Clone for mutation
+        // Clone for optimistic mutation
         const newStages = stages.map(stage => ({
             ...stage,
             candidates: [...stage.candidates]
@@ -107,8 +111,10 @@ const PositionsDetails = () => {
         try {
             await updateCandidateStep(movedCandidate.id, movedCandidate.applicationId, destStage.id);
         } catch (error) {
-            setStages(previousStages);
+            setStages(previousStagesRef.current);
             window.alert('Error updating candidate status. Restoring previous state.');
+        } finally {
+            setIsUpdating(false);
         }
     };
 
@@ -129,7 +135,7 @@ const PositionsDetails = () => {
             <DragDropContext onDragEnd={onDragEnd}>
                 <Row>
                     {stages.map((stage, index) => (
-                        <StageColumn key={index} stage={stage} index={index} onCardClick={handleCardClick} />
+                        <StageColumn key={index} stage={stage} index={index} onCardClick={handleCardClick} isDragDisabled={isUpdating} />
                     ))}
                 </Row>
             </DragDropContext>

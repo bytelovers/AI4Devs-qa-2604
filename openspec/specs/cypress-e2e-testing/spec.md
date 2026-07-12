@@ -13,19 +13,20 @@ The test suite MUST verify candidate card interactions and layout consistency us
 #### Scenario: Verify drag-and-drop stage updates
 
 - GIVEN a candidate board with column counters displayed
-- WHEN the user moves a candidate card from 'Applied' to 'Interviewing' stage
-- THEN the API update payload MUST target the 'Interviewing' stage
-- AND the column counters MUST update correctly
+- WHEN the user moves a candidate card from a source column to a destination column using keyboard controls (Space to lift, Arrow to move, Space to drop)
+- THEN the API update payload MUST include a valid `currentInterviewStep` property
+- AND the source column counter MUST decrement by one
+- AND the destination column counter MUST increment by one
 
 #### Scenario: Verify reload persistence of stage
 
-- GIVEN a candidate card successfully moved to 'Interviewing' stage
+- GIVEN a candidate card successfully moved to a new column
 - WHEN the user reloads the page
-- THEN the candidate card MUST remain in the 'Interviewing' column
+- THEN the candidate card MUST remain in the destination column
 
 #### Scenario: Verify rollback on API failure
 
 - GIVEN the candidate update API is mocked to return a 500 error
-- WHEN the user moves a card from 'Applied' to 'Interviewing'
+- WHEN the user moves a card from one column to another
 - THEN the system MUST trigger a window alert with the error message
-- AND the candidate card MUST revert to the 'Applied' column
+- AND the candidate card MUST revert to the original source column
