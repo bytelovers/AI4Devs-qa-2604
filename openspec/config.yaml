@@ -1,0 +1,65 @@
+schema: spec-driven
+
+context: |
+  Tech stack: React (CRA, React 18, React Router v6), Express (Node.js, TypeScript 4.9.5), Prisma ORM (PostgreSQL)
+  Architecture: Layered/Clean Architecture split into application, domain, presentation, infrastructure, routes
+  Testing: Jest (backend unit/integration tests), Cypress v10+ (frontend E2E testing)
+  Style: ESLint, Prettier, React-Bootstrap
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Include sequence diagrams for complex flows
+    - Document architecture decisions with rationale
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+  apply:
+    - Follow existing code patterns
+    tdd: true
+    test_command: "cd backend && npm run test"
+  verify:
+    test_command: "cd backend && npm run test"
+    build_command: "cd backend && npm run build && cd ../frontend && npm run build"
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas
+
+testing:
+  strict_tdd: true
+  detected_date: "2026-07-12"
+  test_runner:
+    backend:
+      framework: Jest
+      command: "cd backend && npm run test"
+    frontend:
+      framework: Jest
+      command: "cd frontend && npm run test"
+    e2e:
+      framework: Cypress
+      command: "cd frontend && npx cypress run"
+      spec_pattern: "frontend/cypress/e2e/position.cy.js"
+  layers:
+    unit:
+      available: true
+      tool: Jest (backend)
+    integration:
+      available: true
+      tool: Jest (backend)
+    e2e:
+      available: true
+      tool: Cypress (v10+, specs in frontend/cypress/e2e/position.cy.js)
+  quality_tools:
+    linter:
+      available: true
+      command: "cd backend && npx eslint ."
+    type_checker:
+      available: true
+      command: "cd backend && npx tsc"
+    formatter:
+      available: true
+      command: "cd backend && npx prettier --check ."

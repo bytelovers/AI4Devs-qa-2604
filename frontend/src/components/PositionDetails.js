@@ -74,27 +74,42 @@ const PositionsDetails = () => {
             }
         } catch (error) {
             console.error('Error updating candidate step:', error);
+            throw error;
         }
     };
 
-    const onDragEnd = (result) => {
+    const onDragEnd = async (result) => {
         const { source, destination } = result;
 
         if (!destination) {
             return;
         }
 
-        const sourceStage = stages[source.droppableId];
-        const destStage = stages[destination.droppableId];
+        // Preserve previous state deep copy
+        const previousStages = stages.map(stage => ({
+            ...stage,
+            candidates: stage.candidates.map(cand => ({ ...cand }))
+        }));
 
+        // Clone for mutation
+        const newStages = stages.map(stage => ({
+            ...stage,
+            candidates: [...stage.candidates]
+        }));
+
+        const sourceStage = newStages[source.droppableId];
+        const destStage = newStages[destination.droppableId];
         const [movedCandidate] = sourceStage.candidates.splice(source.index, 1);
         destStage.candidates.splice(destination.index, 0, movedCandidate);
 
-        setStages([...stages]);
+        setStages(newStages);
 
-        const destStageId = stages[destination.droppableId].id;
-
-        updateCandidateStep(movedCandidate.id, movedCandidate.applicationId, destStageId);
+        try {
+            await updateCandidateStep(movedCandidate.id, movedCandidate.applicationId, destStage.id);
+        } catch (error) {
+            setStages(previousStages);
+            window.alert('Error updating candidate status. Restoring previous state.');
+        }
     };
 
     const handleCardClick = (candidate) => {

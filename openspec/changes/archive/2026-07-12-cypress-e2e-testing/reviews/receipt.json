@@ -1,0 +1,21 @@
+{
+  "schema": "gentle-ai.review-receipt/v2",
+  "lineage_id": "review-a699eabdc3951d22",
+  "generation": 1,
+  "base_tree": "2ca3bcee5c9cfe42f34a1e96b3fb5d5676a6ef71",
+  "initial_review_tree": "36bca7735042fa2777148a88b69a856f9fa31f57",
+  "final_candidate_tree": "36bca7735042fa2777148a88b69a856f9fa31f57",
+  "paths_digest": "sha256:248ce828b71267dd006eb26b2f57905b47ce356d58fc6d58ee8904abeb7a72b3",
+  "fix_delta_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "policy_hash": "sha256:34fb63d7f29f8613cd4431382b1057398a4816f8a4c20fc34677fffc80a184f6",
+  "evidence_hash": "sha256:f260e134200ce37f3ce26ce50d92c64db6b92627664819752e7acbad757fb566",
+  "risk_level": "high",
+  "selected_lenses": [
+    "review-risk",
+    "review-resilience",
+    "review-readability",
+    "review-reliability"
+  ],
+  "resolved_finding_ids": null,
+  "terminal_state": "approved"
+}

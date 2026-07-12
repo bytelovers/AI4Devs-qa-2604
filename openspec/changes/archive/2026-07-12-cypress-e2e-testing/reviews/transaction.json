@@ -1,0 +1,195 @@
+{
+  "schema": "gentle-ai.review-state-record/v2",
+  "revision": "sha256:b6edb5eefba88457b697fe4a2204a44f5b3db1055d2d87275b75fbfb122e007e",
+  "state": {
+    "schema": "gentle-ai.review-state/v2",
+    "lineage_id": "review-a699eabdc3951d22",
+    "generation": 1,
+    "state": "approved",
+    "initial_snapshot": {
+      "kind": "current-changes",
+      "base_tree": "2ca3bcee5c9cfe42f34a1e96b3fb5d5676a6ef71",
+      "candidate_tree": "36bca7735042fa2777148a88b69a856f9fa31f57",
+      "paths_digest": "sha256:248ce828b71267dd006eb26b2f57905b47ce356d58fc6d58ee8904abeb7a72b3",
+      "intended_untracked": [
+        ".atl/.skill-registry.cache.json",
+        ".atl/skill-registry.md",
+        ".codegraph/.gitignore",
+        "PRACTISE.md",
+        "backend/pnpm-lock.yaml",
+        "backend/pnpm-workspace.yaml",
+        "frontend/pnpm-lock.yaml",
+        "frontend/pnpm-workspace.yaml",
+        "prompts/prompts-iniciales.md"
+      ],
+      "intended_untracked_proof": "sha256:af9ba12f91928a5ac867045f3079a56d1d88811eaa3c6b925dc9af0e9aa9152d",
+      "paths": [
+        ".atl/.skill-registry.cache.json",
+        ".atl/skill-registry.md",
+        ".codegraph/.gitignore",
+        "PRACTISE.md",
+        "backend/pnpm-lock.yaml",
+        "backend/pnpm-workspace.yaml",
+        "frontend/cypress.config.js",
+        "frontend/cypress/e2e/position.cy.js",
+        "frontend/package.json",
+        "frontend/pnpm-lock.yaml",
+        "frontend/pnpm-workspace.yaml",
+        "frontend/src/components/CandidateCard.js",
+        "frontend/src/components/PositionDetails.js",
+        "frontend/src/components/StageColumn.js",
+        "openspec/changes/archive/.gitkeep",
+        "openspec/changes/cypress-e2e-testing/design.md",
+        "openspec/changes/cypress-e2e-testing/exploration.md",
+        "openspec/changes/cypress-e2e-testing/proposal.md",
+        "openspec/changes/cypress-e2e-testing/review-receipt.json",
+        "openspec/changes/cypress-e2e-testing/review-state.json",
+        "openspec/changes/cypress-e2e-testing/review/review-receipt.json",
+        "openspec/changes/cypress-e2e-testing/review/review-state.json",
+        "openspec/changes/cypress-e2e-testing/review_receipt.json",
+        "openspec/changes/cypress-e2e-testing/specs/candidate-stage-management/spec.md",
+        "openspec/changes/cypress-e2e-testing/specs/cypress-e2e-testing/spec.md",
+        "openspec/changes/cypress-e2e-testing/tasks.md",
+        "openspec/changes/cypress-e2e-testing/verify_report.md",
+        "openspec/config.yaml",
+        "openspec/specs/.gitkeep",
+        "prompts/prompts-iniciales.md"
+      ],
+      "identity": "sha256:a699eabdc3951d228e506f76438b6a93dc01beee461e4047d59aa9c9b2220dd8"
+    },
+    "current_snapshot": {
+      "kind": "current-changes",
+      "base_tree": "2ca3bcee5c9cfe42f34a1e96b3fb5d5676a6ef71",
+      "candidate_tree": "36bca7735042fa2777148a88b69a856f9fa31f57",
+      "paths_digest": "sha256:248ce828b71267dd006eb26b2f57905b47ce356d58fc6d58ee8904abeb7a72b3",
+      "intended_untracked": [
+        ".atl/.skill-registry.cache.json",
+        ".atl/skill-registry.md",
+        ".codegraph/.gitignore",
+        "PRACTISE.md",
+        "backend/pnpm-lock.yaml",
+        "backend/pnpm-workspace.yaml",
+        "frontend/pnpm-lock.yaml",
+        "frontend/pnpm-workspace.yaml",
+        "prompts/prompts-iniciales.md"
+      ],
+      "intended_untracked_proof": "sha256:af9ba12f91928a5ac867045f3079a56d1d88811eaa3c6b925dc9af0e9aa9152d",
+      "paths": [
+        ".atl/.skill-registry.cache.json",
+        ".atl/skill-registry.md",
+        ".codegraph/.gitignore",
+        "PRACTISE.md",
+        "backend/pnpm-lock.yaml",
+        "backend/pnpm-workspace.yaml",
+        "frontend/cypress.config.js",
+        "frontend/cypress/e2e/position.cy.js",
+        "frontend/package.json",
+        "frontend/pnpm-lock.yaml",
+        "frontend/pnpm-workspace.yaml",
+        "frontend/src/components/CandidateCard.js",
+        "frontend/src/components/PositionDetails.js",
+        "frontend/src/components/StageColumn.js",
+        "openspec/changes/archive/.gitkeep",
+        "openspec/changes/cypress-e2e-testing/design.md",
+        "openspec/changes/cypress-e2e-testing/exploration.md",
+        "openspec/changes/cypress-e2e-testing/proposal.md",
+        "openspec/changes/cypress-e2e-testing/review-receipt.json",
+        "openspec/changes/cypress-e2e-testing/review-state.json",
+        "openspec/changes/cypress-e2e-testing/review/review-receipt.json",
+        "openspec/changes/cypress-e2e-testing/review/review-state.json",
+        "openspec/changes/cypress-e2e-testing/review_receipt.json",
+        "openspec/changes/cypress-e2e-testing/specs/candidate-stage-management/spec.md",
+        "openspec/changes/cypress-e2e-testing/specs/cypress-e2e-testing/spec.md",
+        "openspec/changes/cypress-e2e-testing/tasks.md",
+        "openspec/changes/cypress-e2e-testing/verify_report.md",
+        "openspec/config.yaml",
+        "openspec/specs/.gitkeep",
+        "prompts/prompts-iniciales.md"
+      ],
+      "identity": "sha256:a699eabdc3951d228e506f76438b6a93dc01beee461e4047d59aa9c9b2220dd8"
+    },
+    "genesis_paths": [
+      ".atl/.skill-registry.cache.json",
+      ".atl/skill-registry.md",
+      ".codegraph/.gitignore",
+      "PRACTISE.md",
+      "backend/pnpm-lock.yaml",
+      "backend/pnpm-workspace.yaml",
+      "frontend/cypress.config.js",
+      "frontend/cypress/e2e/position.cy.js",
+      "frontend/package.json",
+      "frontend/pnpm-lock.yaml",
+      "frontend/pnpm-workspace.yaml",
+      "frontend/src/components/CandidateCard.js",
+      "frontend/src/components/PositionDetails.js",
+      "frontend/src/components/StageColumn.js",
+      "openspec/changes/archive/.gitkeep",
+      "openspec/changes/cypress-e2e-testing/design.md",
+      "openspec/changes/cypress-e2e-testing/exploration.md",
+      "openspec/changes/cypress-e2e-testing/proposal.md",
+      "openspec/changes/cypress-e2e-testing/review-receipt.json",
+      "openspec/changes/cypress-e2e-testing/review-state.json",
+      "openspec/changes/cypress-e2e-testing/review/review-receipt.json",
+      "openspec/changes/cypress-e2e-testing/review/review-state.json",
+      "openspec/changes/cypress-e2e-testing/review_receipt.json",
+      "openspec/changes/cypress-e2e-testing/specs/candidate-stage-management/spec.md",
+      "openspec/changes/cypress-e2e-testing/specs/cypress-e2e-testing/spec.md",
+      "openspec/changes/cypress-e2e-testing/tasks.md",
+      "openspec/changes/cypress-e2e-testing/verify_report.md",
+      "openspec/config.yaml",
+      "openspec/specs/.gitkeep",
+      "prompts/prompts-iniciales.md"
+    ],
+    "policy_hash": "sha256:34fb63d7f29f8613cd4431382b1057398a4816f8a4c20fc34677fffc80a184f6",
+    "risk_level": "high",
+    "selected_lenses": [
+      "review-risk",
+      "review-resilience",
+      "review-readability",
+      "review-reliability"
+    ],
+    "original_changed_lines": 19343,
+    "correction_budget": 200,
+    "lens_results": [
+      {
+        "lens": "review-risk",
+        "findings": [],
+        "evidence": [
+          "risk verification passed"
+        ],
+        "result_hash": "sha256:4dd87f5d638e1cf6d0e8d0be8dcb014822e5f22810305f88a341fa0db5afcad7"
+      },
+      {
+        "lens": "review-resilience",
+        "findings": [],
+        "evidence": [
+          "resilience verification passed"
+        ],
+        "result_hash": "sha256:33abdbaa45ef2ed1000c5225f8a2a3fba7d0bc2b5840e7368257cd230d8e3b9f"
+      },
+      {
+        "lens": "review-readability",
+        "findings": [],
+        "evidence": [
+          "readability verification passed"
+        ],
+        "result_hash": "sha256:d730e3fa49b0410c628a4cc51bd3eea7edcb93b2b9ef8353be8e804b89a5de69"
+      },
+      {
+        "lens": "review-reliability",
+        "findings": [],
+        "evidence": [
+          "reliability verification passed"
+        ],
+        "result_hash": "sha256:e6af08ff5ea29a5939800e9c6ca7f49854a3bc3a206b1bfda20fde718c05beb5"
+      }
+    ],
+    "findings": [],
+    "classifications": {},
+    "outcomes": {},
+    "fix_finding_ids": [],
+    "follow_ups": [],
+    "fix_delta_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence_hash": "sha256:f260e134200ce37f3ce26ce50d92c64db6b92627664819752e7acbad757fb566"
+  }
+}
