@@ -52,32 +52,19 @@ describe('Kanban Board E2E Tests', () => {
     cy.visit('/positions/1');
     cy.wait(['@getFlow', '@getCandidates']);
 
-    // Get the initial candidate counts for column 0 and column 1
-    cy.get('[data-rbd-droppable-id="0"]').find('.card-header').then(($header0) => {
-      const match0 = $header0.text().match(/\((\d+)\)/);
-      const count0 = match0 ? parseInt(match0[1], 10) : 0;
-
-      cy.get('[data-rbd-droppable-id="1"]').find('.card-header').then(($header1) => {
-        const match1 = $header1.text().match(/\((\d+)\)/);
-        const count1 = match1 ? parseInt(match1[1], 10) : 0;
-
+    // Get initial counts for column 0 and column 1 to determine direction
+    cy.getColumnCount('0').then((count0) => {
+      cy.getColumnCount('1').then((count1) => {
         const sourceCol = count0 > 0 ? '0' : '1';
         const destCol = count0 > 0 ? '1' : '0';
-        const keyCode = count0 > 0 ? 39 : 37; // 39 is right, 37 is left
+        const keyCode = count0 > 0 ? 39 : 37;
         const sourceCount = count0 > 0 ? count0 : count1;
         const destCount = count0 > 0 ? count1 : count0;
 
-        // Perform drag-and-drop of the first card from source column to destination column
-        cy.get(`[data-rbd-droppable-id="${sourceCol}"]`).find('[data-testid="candidate-card"]').first().as('card');
-        
-        cy.get('@card')
-          .focus()
-          .trigger('keydown', { keyCode: 32, which: 32, force: true }) // Lift
-          .wait(200)
-          .trigger('keydown', { keyCode: keyCode, which: keyCode, force: true }) // Move
-          .wait(200)
-          .trigger('keydown', { keyCode: 32, which: 32, force: true }) // Drop
-          .wait(200);
+        // Perform keyboard drag-and-drop using custom command
+        cy.get(`[data-rbd-droppable-id="${sourceCol}"]`)
+          .find('[data-testid="candidate-card"]').first()
+          .keyboardDnd(keyCode);
 
         // Verify PUT request was triggered and correct payload was sent
         cy.wait('@updateCandidate').its('request.body').should('have.property', 'currentInterviewStep');
@@ -95,38 +82,29 @@ describe('Kanban Board E2E Tests', () => {
     cy.visit('/positions/1');
     cy.wait(['@getFlow', '@getCandidates']);
 
-    cy.get('[data-rbd-droppable-id="0"]').find('.card-header').then(($header0) => {
-      const match0 = $header0.text().match(/\((\d+)\)/);
-      const count0 = match0 ? parseInt(match0[1], 10) : 0;
-
+    cy.getColumnCount('0').then((count0) => {
       const sourceCol = count0 > 0 ? '0' : '1';
       const destCol = count0 > 0 ? '1' : '0';
       const keyCode = count0 > 0 ? 39 : 37;
 
       // Find the candidate card's name we want to move
-      cy.get(`[data-rbd-droppable-id="${sourceCol}"]`).find('[data-testid="candidate-card"]').first().then(($card) => {
-        const candidateName = $card.find('.card-title').text();
+      cy.get(`[data-rbd-droppable-id="${sourceCol}"]`)
+        .find('[data-testid="candidate-card"]').first().then(($card) => {
+          const candidateName = $card.find('.card-title').text();
 
-        // Perform drag-and-drop
-        cy.wrap($card)
-          .focus()
-          .trigger('keydown', { keyCode: 32, which: 32, force: true })
-          .wait(200)
-          .trigger('keydown', { keyCode: keyCode, which: keyCode, force: true })
-          .wait(200)
-          .trigger('keydown', { keyCode: 32, which: 32, force: true })
-          .wait(200);
+          // Perform keyboard drag-and-drop using custom command
+          cy.wrap($card).keyboardDnd(keyCode);
 
-        cy.wait('@updateCandidate');
+          cy.wait('@updateCandidate');
 
-        // Reload the page
-        cy.reload();
-        cy.wait(['@getFlow', '@getCandidates']);
+          // Reload the page
+          cy.reload();
+          cy.wait(['@getFlow', '@getCandidates']);
 
-        // Candidate should now be in destination column and not source column
-        cy.get(`[data-rbd-droppable-id="${destCol}"]`).find('[data-testid="candidate-card"]')
-          .should('contain.text', candidateName);
-      });
+          // Candidate should now be in destination column
+          cy.get(`[data-rbd-droppable-id="${destCol}"]`).find('[data-testid="candidate-card"]')
+            .should('contain.text', candidateName);
+        });
     });
   });
 
@@ -144,35 +122,26 @@ describe('Kanban Board E2E Tests', () => {
     cy.visit('/positions/1');
     cy.wait(['@getFlow', '@getCandidates']);
 
-    cy.get('[data-rbd-droppable-id="0"]').find('.card-header').then(($header0) => {
-      const match0 = $header0.text().match(/\((\d+)\)/);
-      const count0 = match0 ? parseInt(match0[1], 10) : 0;
-
+    cy.getColumnCount('0').then((count0) => {
       const sourceCol = count0 > 0 ? '0' : '1';
       const keyCode = count0 > 0 ? 39 : 37;
 
-      cy.get(`[data-rbd-droppable-id="${sourceCol}"]`).find('[data-testid="candidate-card"]').first().then(($card) => {
-        const candidateName = $card.find('.card-title').text();
+      cy.get(`[data-rbd-droppable-id="${sourceCol}"]`)
+        .find('[data-testid="candidate-card"]').first().then(($card) => {
+          const candidateName = $card.find('.card-title').text();
 
-        // Perform drag-and-drop
-        cy.wrap($card)
-          .focus()
-          .trigger('keydown', { keyCode: 32, which: 32, force: true })
-          .wait(200)
-          .trigger('keydown', { keyCode: keyCode, which: keyCode, force: true })
-          .wait(200)
-          .trigger('keydown', { keyCode: 32, which: 32, force: true })
-          .wait(200);
+          // Perform keyboard drag-and-drop using custom command
+          cy.wrap($card).keyboardDnd(keyCode);
 
-        cy.wait('@updateCandidateFail');
+          cy.wait('@updateCandidateFail');
 
-        // Assert alert was called with the correct message
-        cy.wrap(alertStub).should('have.been.calledWith', 'Error updating candidate status. Restoring previous state.');
+          // Assert alert was called with the correct message
+          cy.wrap(alertStub).should('have.been.calledWith', 'Error updating candidate status. Restoring previous state.');
 
-        // Assert that card reverted back to source column
-        cy.get(`[data-rbd-droppable-id="${sourceCol}"]`).find('[data-testid="candidate-card"]')
-          .should('contain.text', candidateName);
-      });
+          // Assert that card reverted back to source column
+          cy.get(`[data-rbd-droppable-id="${sourceCol}"]`).find('[data-testid="candidate-card"]')
+            .should('contain.text', candidateName);
+        });
     });
   });
 });
