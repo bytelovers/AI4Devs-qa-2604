@@ -5,7 +5,7 @@
 **Verdict**: PASS
 
 ### Executive Summary
-Cypress was successfully installed, verified, and E2E tests were executed. All 4 E2E test scenarios passed successfully. Unit testing via Jest was checked and found to be not applicable due to the absence of unit test files in the frontend repository.
+Cypress was successfully installed, verified, and E2E tests were executed. All 6 E2E tests passed successfully across 6 spec scenarios. Unit testing via Jest was checked and found to be not applicable due to the absence of unit test files in the frontend repository.
 
 ### Completeness
 | Phase | Task | Status | Type | Target File | Notes |
@@ -19,7 +19,7 @@ Cypress was successfully installed, verified, and E2E tests were executed. All 4
 | Phase 3 | 3.1 | Complete | Core | `frontend/src/components/PositionDetails.js` | Deep cloned state on drag-and-drop |
 | Phase 3 | 3.2 | Complete | Core | `frontend/src/components/PositionDetails.js` | Propagated error in `updateCandidateStep` |
 | Phase 3 | 3.3 | Complete | Core | `frontend/src/components/PositionDetails.js` | Implemented state rollback and alert pop-up |
-| Phase 3 | 3.4 | Complete | Core | N/A | Jest unit tests are N/A (no tests exist) |
+| Phase 3 | 3.4 | N/A | Core | N/A | Jest unit tests — no test files exist in the frontend project |
 | Phase 4 | 4.1 | Complete | Core | `frontend/cypress/e2e/position.cy.js` | Created E2E drag-and-drop keyboard test |
 | Phase 4 | 4.2 | Complete | Core | `frontend/cypress/e2e/position.cy.js` | Created reload persistence test |
 | Phase 4 | 4.3 | Complete | Core | `frontend/cypress/e2e/position.cy.js` | Created rollback on API error test |
