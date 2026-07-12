@@ -16,7 +16,7 @@ To implement a robust, reliable Kanban drag-and-drop experience, we will address
 
 ## Data Flow
 
-```
+```text
 [User Action: Drag Card] 
        │
        ├───► [Deep-Clone State & Mutate UI (Optimistic)]

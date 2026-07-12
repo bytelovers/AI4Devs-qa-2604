@@ -10,6 +10,25 @@ Define E2E testing specifications using Cypress to verify the functional integri
 
 The test suite MUST verify candidate card interactions and layout consistency using Cypress.
 
+#### Scenario: Verify position title display
+
+- GIVEN the user navigates to the position detail page
+- WHEN the page loads and the interview flow and candidate data are fetched
+- THEN the position title MUST be displayed in the page heading
+
+#### Scenario: Verify stage column rendering with candidate counts
+
+- GIVEN the user navigates to the position detail page
+- WHEN the interview flow data is loaded
+- THEN all three stage columns MUST be displayed with their correct titles
+- AND each column header MUST show the corresponding candidate count in the format `{title} ({count})`
+
+#### Scenario: Verify initial candidate placement
+
+- GIVEN the position detail page has loaded with candidate data
+- THEN each candidate card MUST appear in the column matching their current interview stage
+- AND columns with no candidates MUST show zero candidate cards
+
 #### Scenario: Verify drag-and-drop stage updates
 
 - GIVEN a candidate board with column counters displayed

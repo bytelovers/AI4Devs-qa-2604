@@ -12,7 +12,7 @@ If updating the candidate's stage fails, the UI MUST revert the card to its orig
 
 #### Scenario: Rollback stage change on update failure
 
-- GIVEN a candidate card is in the 'Applied' stage column
-- WHEN the user drags the candidate card to the 'Interviewing' stage column and the API request fails
-- THEN the candidate card MUST be returned to the 'Applied' stage column
+- GIVEN a candidate card is in a stage column
+- WHEN the user drags the candidate card to another stage column and the API request fails
+- THEN the candidate card MUST be returned to the original stage column
 - AND the system MUST display an error alert notification to the user
