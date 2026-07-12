@@ -19,7 +19,7 @@ rules:
     - Group by phase, use hierarchical numbering
     - Keep tasks completable in one session
   apply:
-    - Follow existing code patterns
+    guidelines: "Follow existing code patterns"
     tdd: true
     test_command: "cd backend && npm run test"
   verify:
