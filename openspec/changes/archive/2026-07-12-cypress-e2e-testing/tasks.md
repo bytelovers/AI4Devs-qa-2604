@@ -41,8 +41,8 @@ Chain strategy: size-exception
 - [x] 3.1 Implement deep cloning of stages and candidates state in `onDragEnd` in [PositionDetails.js](frontend/src/components/PositionDetails.js)
 - [x] 3.2 Add error propagation in `updateCandidateStep` in [PositionDetails.js](frontend/src/components/PositionDetails.js)
 - [x] 3.3 Add try-catch rollback and window.alert popup in `onDragEnd` in [PositionDetails.js](frontend/src/components/PositionDetails.js)
-- [x] 3.4 Verify existing Jest test suite passes without regression (N/A: No test files exist in frontend/src, see verify_report.md)
-      Test: Run `pnpm test` inside the frontend directory
+- [-] 3.4 Jest unit tests: No test files exist in frontend/src (N/A — skipped, see verify_report.md)
+      Test: N/A — no unit tests in frontend project
 
 ## Phase 4: E2E Implementation
 
